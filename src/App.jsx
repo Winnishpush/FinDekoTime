@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
+import { useLaunchParams } from '@telegram-apps/sdk-react';
 import './App.css'
 
 function App() {
   const [user, setUser] = useState(null)
+  const launchParams = useLaunchParams();
   const [status, setStatus] = useState('Загрузка Telegram...')
 
   useEffect(() => {
@@ -13,7 +15,7 @@ function App() {
       tg.expand() // Разворачиваем на весь экран
 
       // Получаем данные пользователя из Telegram
-      const tgUser = tg.initDataUnsafe?.user
+      const tgUser = launchParams.tgWebAppData?.user || tg.initDataUnsafe?.user
 
       if (tgUser) {
         setUser(tgUser)
