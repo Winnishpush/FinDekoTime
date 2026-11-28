@@ -1,24 +1,26 @@
 import { useEffect, useState } from 'react'
-import { initData, useComputed } from '@tma.js/sdk-react'
+import { initData } from '@tma.js/sdk-react'
 import './App.css'
 
 function App() {
   const [user, setUser] = useState(null)
   const [status, setStatus] = useState('Загрузка...')
 
-  // Получаем данные пользователя из SDK
-  const tgUser = useComputed(initData.user)
-
   useEffect(() => {
+    // Восстанавливаем данные из Telegram
+    initData.restore()
+
+    // Получаем пользователя
+    const tgUser = initData.user()
+
     if (tgUser) {
       setUser(tgUser)
       setStatus('Привет, ' + (tgUser.first_name || 'друг') + '!')
     } else {
-      // Если мы в браузере, показываем заглушку
       setUser({ first_name: 'Разработчик', username: 'dev' })
       setStatus('Тестовый режим (не в Telegram)')
     }
-  }, [tgUser])
+  }, [])
 
   return (
     <div style={{
