@@ -1,32 +1,24 @@
 import { useEffect, useState } from 'react'
-import { useLaunchParams } from '@tma.js/sdk-react'
+import { initData, useComputed } from '@tma.js/sdk-react'
 import './App.css'
 
 function App() {
   const [user, setUser] = useState(null)
   const [status, setStatus] = useState('Загрузка...')
-  const launchParams = useLaunchParams()
+
+  // Получаем данные пользователя из SDK
+  const tgUser = useComputed(initData.user)
 
   useEffect(() => {
-    // Новый способ получения данных
-    let tgUser = launchParams?.tgWebAppData?.user
-
-    // Старый способ (на всякий случай)
-    if (!tgUser && window.Telegram && window.Telegram.WebApp) {
-      const tg = window.Telegram.WebApp
-      tg.ready()
-      tg.expand()
-      tgUser = tg.initDataUnsafe?.user
-    }
-
     if (tgUser) {
       setUser(tgUser)
       setStatus('Привет, ' + (tgUser.first_name || 'друг') + '!')
     } else {
+      // Если мы в браузере, показываем заглушку
       setUser({ first_name: 'Разработчик', username: 'dev' })
       setStatus('Тестовый режим (не в Telegram)')
     }
-  }, [launchParams])
+  }, [tgUser])
 
   return (
     <div style={{

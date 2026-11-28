@@ -1,13 +1,14 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { SDKProvider } from '@tma.js/sdk-react'
+import { init } from '@tma.js/sdk-react'
 import './index.css'
 import App from './App.jsx'
 
+// Инициализируем SDK перед рендером приложения
+init()
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <SDKProvider>
-      <App />
-    </SDKProvider>
+    <App />
   </StrictMode>,
 )
