@@ -1,0 +1,6 @@
+/* Сброс стандартных стилей Vite */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
