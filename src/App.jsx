@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useLaunchParams } from '@telegram-apps/sdk-react';
+import { useLaunchParams } from '@tma.js/sdk-react'
 import './App.css'
 
 function App() {
